@@ -1,0 +1,31 @@
+# {{ ansible_managed }}
+
+[Unit]
+Description=Custom enduro worker {{ custom_enduro_worker_service_name }}
+AssertFileIsExecutable=/usr/local/bin/{{ custom_enduro_worker_service_name }}
+After=network.target temporal.service
+
+[Service]
+Type=simple
+WorkingDirectory={{ custom_enduro_worker_working_dir }}
+User={{ custom_enduro_worker_system_user }}
+Group={{ custom_enduro_worker_system_group }}
+ExecStart=/usr/local/bin/{{ custom_enduro_worker_service_name }} --config /etc/{{ custom_enduro_worker_service_name }}.toml
+SyslogIdentifier={{ custom_enduro_worker_service_name }}
+
+# Let systemd restart this service always
+Restart=always
+RestartSec=30
+
+# Specifies the maximum file descriptor number that can be opened by this process
+LimitNOFILE=1048576
+
+# Specifies the maximum number of threads this process can create
+#TasksMax=infinity
+
+# Disable timeout logic and wait until process is stopped
+#TimeoutStopSec=infinity
+#SendSIGKILL=no
+
+[Install]
+WantedBy=multi-user.target

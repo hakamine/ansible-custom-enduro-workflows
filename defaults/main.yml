@@ -1,0 +1,13 @@
+# The following variables do not have defaults, define in your playbook vars
+# or host_vars:
+# - custom_enduro_worker_service_name: name of worker (also name of worker binary)
+# - custom_enduro_worker_config_template: template for config file
+#
+# Example:
+# custom_enduro_worker_service_name: enduro-cva-worker
+# custom_enduro_worker_config_template: "templates/{{ inventory_hostname }}/etc/enduro-cva-worker.toml.j2"
+
+custom_enduro_worker_system_user: "enduro"
+custom_enduro_worker_system_group: "enduro"
+custom_enduro_worker_working_dir: "/var/lib/enduro"
+custom_enduro_worker_preprocessing_path: "/var/lib/enduro/preprocessing"

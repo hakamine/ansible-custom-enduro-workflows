@@ -1,0 +1,5 @@
+- name: Restart custom-enduro-worker
+  ansible.builtin.systemd:
+    daemon_reload: true
+    name: "{{ custom_enduro_worker_service_name }}"
+    state: restarted

@@ -1,0 +1,25 @@
+- name: Create pre=processing folder
+  ansible.builtin.file:
+    path: "{{ custom_enduro_worker_preprocessing_path }}"
+    owner: "{{ custom_enduro_worker_system_user }}"
+    group: "{{ custom_enduro_worker_system_group }}"
+    mode: "0755"
+    state: "directory"
+
+- name: Create custom enduro worker systemd file
+  ansible.builtin.template:
+    src: templates/enduro-custom-worker.service.j2
+    dest: "/etc/systemd/system/{{ custom_enduro_worker_service_name }}.service"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart custom-enduro-worker
+
+- name: Create custom enduro worker config file
+  ansible.builtin.template:
+    src: "{{ custom_enduro_worker_config_template }}"
+    dest: /etc/{{ custom_enduro_worker_service_name }}.toml
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart custom-enduro-worker

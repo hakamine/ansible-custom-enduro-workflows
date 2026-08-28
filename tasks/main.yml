@@ -1,0 +1,9 @@
+- name: Import install tasks
+  ansible.builtin.import_tasks:
+    file: install.yml
+  tags: cew-install
+
+- name: Import configuration tasks
+  ansible.builtin.import_tasks:
+    file: configure.yml
+  tags: cew-configure
