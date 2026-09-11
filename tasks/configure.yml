@@ -13,6 +13,7 @@
     owner: root
     group: root
     mode: "0644"
+    backup: true
   notify: Restart custom-enduro-worker
 
 - name: Create custom enduro worker config file
@@ -22,4 +23,5 @@
     owner: root
     group: root
     mode: "0644"
+    backup: true
   notify: Restart custom-enduro-worker
